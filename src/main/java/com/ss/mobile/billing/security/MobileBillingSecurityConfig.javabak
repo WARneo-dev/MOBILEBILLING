@@ -1,0 +1,86 @@
+package com.ss.mobile.billing.security;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
+import org.springframework.web.servlet.config.annotation.CorsRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+
+import com.ss.mobile.billing.service.UserDetailServiceImpl;
+
+@Configuration
+@EnableWebSecurity
+public class MobileBillingSecurityConfig  extends WebSecurityConfigurerAdapter {
+
+
+    @Autowired
+    private UserDetailServiceImpl userDetailService;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+ 
+    @Override
+    protected void configure(HttpSecurity http) throws Exception {
+
+        //Cross-origin-resource-shairng: Serve it from -> localhost: 8080, Request from -> localhost:4200 (permit/block with cors)
+        http.cors().and()
+        .authorizeRequests()
+                //There are public paths so reachable paths by everybody.
+                .antMatchers("/error", "/api/**","/getUrbanFeederMonthlyOutageData/**","/getUrbanFeederMonthlyOutageDataTest/**").permitAll()
+                .antMatchers("api/v01/**").permitAll()
+                .antMatchers("api/v1/**","api/v2/**").permitAll()
+                //These can be reachable for just admin role. In here, ADMIN means: ADMIN or ROLE_ADMIN;
+				
+				/*
+				 * .antMatchers("api/office/**").hasAnyAuthority("ROLE_ADMIN","ROLE_SUPERADMIN")
+				 * .antMatchers("/api/firm/**").hasAnyAuthority("ROLE_SUPERADMIN","ROLE_ADMIN",
+				 * "ROLE_UPCL","ROLE_DIVISION","ROLE_ZONE","ROLE_CIRCLE")
+				 * .antMatchers("/api/storeOffice/**").hasAnyAuthority("ROLE_SUPERADMIN",
+				 * "ROLE_ADMIN","ROLE_UPCL","ROLE_DIVISION","ROLE_ZONE","ROLE_CIRCLE")
+				 * .antMatchers("/api/electricityWorkDivision/**").hasAnyAuthority(
+				 * "ROLE_SUPERADMIN","ROLE_ADMIN","ROLE_UPCL","ROLE_DIVISION","ROLE_ZONE",
+				 * "ROLE_CIRCLE")
+				 * .antMatchers("/api/projectUnit/**").hasAnyAuthority("ROLE_SUPERADMIN",
+				 * "ROLE_ADMIN","ROLE_UPCL","ROLE_DIVISION","ROLE_ZONE","ROLE_CIRCLE")
+				 * .antMatchers("/api/bg/**").hasAnyAuthority("ROLE_SUPERADMIN","ROLE_ADMIN",
+				 * "ROLE_UPCL","ROLE_DIVISION","ROLE_ZONE","ROLE_CIRCLE")
+				 */       
+                //All remaining paths should need authentication.
+                .anyRequest().fullyAuthenticated()
+                .and()
+                //logout will log the user out by invalidated session.
+                .logout().permitAll()
+                .logoutRequestMatcher(new AntPathRequestMatcher("/api/user/logout", "POST"))
+                .logoutSuccessUrl("/login")
+                .invalidateHttpSession(true)
+                .deleteCookies("JSESSIONID")
+                .and()
+                //login form and path
+                .formLogin().loginPage("/api/user/login").and()
+                //Enable basic authentication. So our Authorization type is BasicAuthorization. bto(username:password)
+                .httpBasic().and()
+                //Default SessionPolicy is IF_REQUIRED: a session will be created only if required.
+                //STATELESS: no session will be created or used.
+                //Example: changeUserRole from USER to ADMIN with endpoint.
+                // IF_REQUIRED keeps session-data(USER), STATELESS keeps new-data(ADMIN).
+                .sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS).and()
+                //Cross side request forgery.
+                .csrf().disable();
+    }
+
+	/*
+	 * @Override protected void configure(AuthenticationManagerBuilder auth) throws
+	 * Exception { System.out.println("@@ USER DETAILS (Security)........... ");
+	 * auth.userDetailsService(userDetailService).passwordEncoder(passwordEncoder);
+	 * }
+	 */
+
+  
+}

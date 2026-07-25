@@ -1,0 +1,61 @@
+package com.ss.mobile.billing.model;
+
+import java.io.Serializable;
+import java.time.LocalDateTime;
+
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+import javax.persistence.Table;
+
+import org.hibernate.annotations.Where;
+
+import lombok.Data;
+
+@Data
+@Entity
+@Table(name="METER_DATA")
+@Where(clause = "ROW_STATUS=1")
+public class LTMeterReading implements Serializable {
+
+	private static final long serialVersionUID = 37586935586136957L;
+	
+	public LTMeterReading(){
+		super();
+	}
+ 
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long  meterid;
+	
+    private Integer subdivisionid; 
+    private String accountNumber;
+    private LocalDateTime initialReadingDate;
+    private LocalDateTime finalReadingDate;
+    private Integer meterStatus;
+    private Long initialKwhReading;
+ 	private Long finalKwhReading;
+    private Long initialKvahReading;
+    private Long finalKvahReading;
+    private Long initialKvaReading;
+    private Long finalKvaReading;
+    private Long currentMd;
+    private Long currentCmd;
+    private Long mfKwh;
+    private Long mfKvah;
+    private Long kwhUnits;
+    private Long kvahUnits;
+    private Long kwhUnitsWithMf;
+    private Long kvahUnitsWithMf;
+    private Long unitsAdd;
+    private Long unitsMinus;
+    private Integer categoryid;
+    private Integer rowStatus;
+    private LocalDateTime insertDate;
+    private LocalDateTime updateDate;
+    private Long userid; 
+    private Integer monthOf;
+    private Integer yearOf;
+    
+}
