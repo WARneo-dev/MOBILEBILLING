@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.ss.mobile.billing.service.ConnectionDB;
 
 @RestController
-@RequestMapping("/api/v1/meterReader")
+@RequestMapping("/api/v1/meterReader/report")
 public class MeterReaderReportController {
 
 	@Autowired
