@@ -35,16 +35,21 @@ public class MeterReaderReportController {
 	@GetMapping("/monthWiseData")
 	public ResponseEntity<?> getMeterReaderWiseMonthWiseData(
 			@RequestParam(required = false) String divisionId,
-			@RequestParam(required = false) String subDivisionId) throws Exception {
+			@RequestParam(required = false) String subDivisionId,
+			@RequestParam(required = false) String month,
+			@RequestParam(required = false) String year) throws Exception {
 
 		Map<String, Object> response = new HashMap<>();
 		PreparedStatement pstmt = null;
 		ResultSet rset = null;
 
 		try {
-			Calendar calendar = Calendar.getInstance();
-			String month = "" + (calendar.get(Calendar.MONTH) + 1);
-			String year = "" + calendar.get(Calendar.YEAR);
+			// Use provided month and year, or default to current month/year
+			if (month == null || month.trim().isEmpty() || year == null || year.trim().isEmpty()) {
+				Calendar calendar = Calendar.getInstance();
+				month = "" + (calendar.get(Calendar.MONTH) + 1);
+				year = "" + calendar.get(Calendar.YEAR);
+			}
 
 			if (month.length() < 2) {
 				month = "0" + month;
@@ -143,16 +148,21 @@ public class MeterReaderReportController {
 	public ResponseEntity<?> getMeterReaderDataFiltered(
 			@RequestParam(required = false) String divisionId,
 			@RequestParam(required = false) String subDivisionId,
-			@RequestParam(required = false) String meterReaderId) throws Exception {
+			@RequestParam(required = false) String meterReaderId,
+			@RequestParam(required = false) String month,
+			@RequestParam(required = false) String year) throws Exception {
 
 		Map<String, Object> response = new HashMap<>();
 		PreparedStatement pstmt = null;
 		ResultSet rset = null;
 
 		try {
-			Calendar calendar = Calendar.getInstance();
-			String month = "" + (calendar.get(Calendar.MONTH) + 1);
-			String year = "" + calendar.get(Calendar.YEAR);
+			// Use provided month and year, or default to current month/year
+			if (month == null || month.trim().isEmpty() || year == null || year.trim().isEmpty()) {
+				Calendar calendar = Calendar.getInstance();
+				month = "" + (calendar.get(Calendar.MONTH) + 1);
+				year = "" + calendar.get(Calendar.YEAR);
+			}
 
 			if (month.length() < 2) {
 				month = "0" + month;
