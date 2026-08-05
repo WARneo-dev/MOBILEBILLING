@@ -1,24 +1,20 @@
 package com.ss.mobile.billing.controller;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import com.ss.mobile.billing.service.ConnectionDB;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.ss.mobile.billing.service.ConnectionDB;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.text.SimpleDateFormat;
+import java.util.*;
 
 @RestController
 @RequestMapping("/api/v1/meterReader/report")
@@ -37,23 +33,28 @@ public class MeterReaderReportController {
 			@RequestParam(required = false) String subDivisionId,
             @RequestParam(required = false) String meterReaderId,
 			@RequestParam(required = false) String month,
-			@RequestParam(required = false) String year) throws Exception {
+			@RequestParam(required = false) String year,
+            @RequestParam(required = false) @DateTimeFormat(pattern = "dd/MM/yyyy") Date requestDate) throws Exception {
 
 		Map<String, Object> response = new HashMap<>();
 		PreparedStatement pstmt = null;
 		ResultSet rset = null;
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
 
 		try {
-			// Use provided month and year, or default to current month/year
-			if (month == null || month.trim().isEmpty() || year == null || year.trim().isEmpty()) {
-				Calendar calendar = Calendar.getInstance();
-				month = "" + (calendar.get(Calendar.MONTH) + 1);
-				year = "" + calendar.get(Calendar.YEAR);
-			}
 
-			if (month.length() < 2) {
-				month = "0" + month;
-			}
+            if(requestDate == null || requestDate.toString().isEmpty()) {
+                // Use provided month and year, or default to current month/year
+                if (month == null || month.trim().isEmpty() || year == null || year.trim().isEmpty()) {
+                    Calendar calendar = Calendar.getInstance();
+                    month = "" + (calendar.get(Calendar.MONTH) + 1);
+                    year = "" + calendar.get(Calendar.YEAR);
+                }
+
+                if (month.length() < 2) {
+                    month = "0" + month;
+                }
+            }
 
 			// Query to fetch meter reader wise data with billing statistics
             StringBuilder query = new StringBuilder();
@@ -78,12 +79,20 @@ public class MeterReaderReportController {
             query.append("SUM(CASE WHEN BILL_BASIS = 'RDF' THEN 1 ELSE 0 END) AS RDF ");
             query.append("FROM ONL_OFL_BILL_DETAILS_T ");
             query.append("WHERE 1=1 ");
-            query.append("AND BILLMONTH = ").append(month);
-            query.append(" AND BILLYEAR = ").append(year);
+            if(month != null && !month.trim().isEmpty() || year != null && !year.trim().isEmpty()){
+                query.append("AND BILLMONTH = ").append(month);
+                query.append(" AND BILLYEAR = ").append(year);
+            }
+
             query.append(" AND RECORD_STATUS = 1 ");
+            if(requestDate!=null && !requestDate.toString().isEmpty()){
+                query.append(" AND TRUNC(BLISSUE_DT) = DATE('").append(sdf.format(requestDate)).append("')");
+            }
+
             if (meterReaderId != null && !meterReaderId.trim().isEmpty()) {
                 query.append(" AND METER_READER_ID = '").append(meterReaderId).append("' ");
-            } else if (subDivisionId != null && !subDivisionId.trim().isEmpty()) {
+            }
+            if (subDivisionId != null && !subDivisionId.trim().isEmpty()) {
                 query.append(" AND OFFICE_ID = '100-").append(subDivisionId).append("' ");
             } else if (divisionId != null && !divisionId.trim().isEmpty()) {
                 query.append(" AND OFFICE_ID IN (SELECT ID FROM OFFICE_MASTER WHERE parentoffice_id = '100-").append(divisionId).append("') ");
@@ -123,7 +132,7 @@ public class MeterReaderReportController {
 			}
 
 			response.put("status", "SUCCESS");
-			response.put("message", "Data fetched successfully");
+            			response.put("message", "Data fetched successfully");
 			response.put("data", dataList);
 
 			return new ResponseEntity<>(response, HttpStatus.OK);

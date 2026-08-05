@@ -22,5 +22,10 @@ public class SolarMeterReadingParameters {
     private Double importMd;
     private Double exportMd; 
     private Double longitude;
-    private Double lattitude;   
+    private Double lattitude;
+    private String userimei;
+    private String appReleaseId;
+    private String appUserName;
+    private String vendorFlag;
+    private String readingData;
 }

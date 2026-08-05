@@ -81,7 +81,8 @@ public class MeterReaderMeterDataController {
 			@RequestParam("latitude") double latitude,
 			@RequestParam("longitude") double longitude,
 			@RequestParam("userimei") String userimei,
-			HttpServletRequest request
+            @RequestParam(value = "meterReadingType", required = false) String meterReadingType ,
+            HttpServletRequest request
 			)
 	{
 		/*String ipAddress = request.getHeader("X-FORWARDED-FOR");  
@@ -293,7 +294,7 @@ public class MeterReaderMeterDataController {
 			meterReadingRepository.save(meterReaderReadingdata);
 			*/
 			
-			responseData = callMeterAPIForBilling(meterReaderReadingdata, meterStatus, latitude,  longitude, meterReaderUser.getUserid().toString(),userimei,releaseId,appUserName);
+			responseData = callMeterAPIForBilling(meterReaderReadingdata, meterStatus, latitude,  longitude, meterReaderUser.getUserid().toString(),userimei,releaseId,appUserName,meterReadingType);
 			System.out.println("Response from Bill Service : "+responseData);
 		}
 		/*Map<String, String> message = new HashMap<String, String>();
@@ -605,7 +606,7 @@ public class MeterReaderMeterDataController {
 	    
 	    
 	    /* Call Meter API */
-	    public String callMeterAPIForBilling(MeterReaderMeterReading meterReaderMeterReading, String meterStatus, double lattitude, double  longitude, String meterReaderId,String userimei,String releaseId,String appUserName )
+	    public String callMeterAPIForBilling(MeterReaderMeterReading meterReaderMeterReading, String meterStatus, double lattitude, double  longitude, String meterReaderId,String userimei,String releaseId,String appUserName, String meterReadingType )
 	    {
 	     	System.out.println("## CALLING METER API..............."+userimei+" ," +releaseId);
 	     //	ConsumerDataFromLocal consumerDataFromLocal;
@@ -625,6 +626,7 @@ public class MeterReaderMeterDataController {
 	    			readingData.setAppReleaseId(releaseId);
 	    			readingData.setUserimei(userimei);
 	    			readingData.setVendorFlag("ABC");
+                    readingData.setReadingData(meterReadingType);
 	    			
 	    	    	System.out.println("# Calling Meter Details : "+readingData.toString());
 	    	    	String jsonStr="";

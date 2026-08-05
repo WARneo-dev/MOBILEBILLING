@@ -54,6 +54,7 @@ public class MobileBillingSecurityConfig  extends WebSecurityConfigurerAdapter {
 			 "/api/v1/role/**",
 			 "/api/v1/TDSImagesToDMSServer/**",
              "/api/v1/dms-sftp/**",
+             "/api/v1/**"
 	    };
 	
 	public DaoAuthenticationProvider authenticationProvider() {
