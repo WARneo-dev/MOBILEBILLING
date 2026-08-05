@@ -187,9 +187,12 @@ public class CommonController {
 
 	@GetMapping("/api/v1/pendingUnbilledList")
 	public ResponseEntity<?> getPendingUnbilledList(@RequestParam("officeId") String officeId,
-			@RequestParam("bookNo") String bookNo) {
+			@RequestParam(value = "bookNo",required = false) String bookNo) {
 
 		Map<String, String> statusMap = new HashMap<>();
+        if(bookNo==null || bookNo.trim().isEmpty()) {
+        	bookNo = " ";
+        }
 
 		try {
 

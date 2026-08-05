@@ -74,8 +74,10 @@ public class MeterReaderSolarMeterDataController {
 			@RequestParam("appUserName") String appUserName,
 			@RequestParam("meterReaderCode") String meterReaderCode,
 			@RequestParam("latitude") double latitude,
-			@RequestParam("longitude") double longitude,			
-			HttpServletRequest request
+			@RequestParam("longitude") double longitude,
+            @RequestParam("userimei") String userimei,
+            @RequestParam(value = "meterReadingType", required = false) String meterReadingType,
+            HttpServletRequest request
 			)
 	{
 	 	MeterReaderUser meterReaderUser;
@@ -284,7 +286,7 @@ public class MeterReaderSolarMeterDataController {
 			meterReadingRepository.save(meterReaderReadingdata);
 			*/
 
-			responseData = callSolarMeterAPIForBilling(meterReaderReadingdata, meterStatus, latitude,  longitude, meterReaderUser.getUserid().toString());
+			responseData = callSolarMeterAPIForBilling(meterReaderReadingdata, meterStatus, latitude,  longitude, meterReaderUser.getUserid().toString(), userimei, releaseId, appUserName,meterReadingType);
 			System.out.println("#Response from Bill Service : "+responseData);
 		}
 		/*Map<String, String> message = new HashMap<String, String>();
@@ -545,7 +547,7 @@ public class MeterReaderSolarMeterDataController {
 	    
 	    
 	    /* Call Meter API */
-	    public String callSolarMeterAPIForBilling(MeterReaderMeterReading meterReaderMeterReading, String meterStatus, double lattitude, double  longitude, String meterReaderId )
+	    public String callSolarMeterAPIForBilling(MeterReaderMeterReading meterReaderMeterReading, String meterStatus, double lattitude, double  longitude, String meterReaderId,String userimei,String releaseId,String appUserName,String meterReadingType )
 	    {
 	     	System.out.println("## CALLING SOLAR METER API...............");
 	     	String responseData=null;
@@ -568,6 +570,11 @@ public class MeterReaderSolarMeterDataController {
 	  
 	    			solarMeterReadingParameters.setLattitude(lattitude);
 	    			solarMeterReadingParameters.setLongitude(longitude);
+                    solarMeterReadingParameters.setAppUserName(appUserName);
+                    solarMeterReadingParameters.setAppReleaseId(releaseId);
+                    solarMeterReadingParameters.setUserimei(userimei);
+                    solarMeterReadingParameters.setVendorFlag("ABC");
+                    solarMeterReadingParameters.setReadingData(meterReadingType);
 	    	    	System.out.println("# Calling Solar Meter Details : "+solarMeterReadingParameters.toString());
 	    	    	String jsonStr="";
 	    	    	ObjectMapper Obj = new ObjectMapper();

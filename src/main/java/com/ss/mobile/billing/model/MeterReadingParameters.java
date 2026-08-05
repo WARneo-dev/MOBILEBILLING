@@ -22,4 +22,5 @@ public class MeterReadingParameters {
     private String appReleaseId;
     private String appUserName;
     private String vendorFlag;
+    private String readingData;
 }
