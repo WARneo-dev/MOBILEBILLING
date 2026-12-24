@@ -59,31 +59,31 @@ public class OffLineBillprocessController {
 
 		String releaseId = apiKeyProperties.getReleaseId();
 		/* Check apiKey */
-		if (appServiceKey == null || "".equals(appServiceKey.trim()) || appServiceKey.trim().length() < 20) {
+		if (appServiceKey == null || appServiceKey.trim().length() < 20) {
 			statusMap.put("status", "FAILED");
 			statusMap.put("statusmsg", "Please avoid anauthorized access");
 			return new ResponseEntity<>(statusMap, HttpStatus.UNAUTHORIZED);
 		}
 
-		if (releaseId == null || "".equals(releaseId.trim()) || releaseId.trim().length() < 2) {
+		if (releaseId == null || releaseId.trim().length() < 2) {
 			statusMap.put("status", "FAILED");
 			statusMap.put("statusmsg", "ER05: Please avoid anauthorized access");
 			return new ResponseEntity<>(statusMap, HttpStatus.UNAUTHORIZED);
 		}
 
-		if (meterReaderCode == null || "".equals(meterReaderCode.trim()) || meterReaderCode.trim().length() < 5) {
+		if (meterReaderCode == null || meterReaderCode.trim().length() < 5) {
 			statusMap.put("status", "FAILED");
 			statusMap.put("statusmsg", "ER02: Please avoid anauthorized access");
 			return new ResponseEntity<>(statusMap, HttpStatus.UNAUTHORIZED);
 		}
 
-		if (appUserName == null || "".equals(appUserName.trim()) || appUserName.trim().length() < 2) {
+		if (appUserName == null || appUserName.trim().length() < 2) {
 			statusMap.put("status", "FAILED");
 			statusMap.put("statusmsg", "ER03: Please avoid anauthorized access");
 			return new ResponseEntity<>(statusMap, HttpStatus.UNAUTHORIZED);
 		}
-		if (readerCurrentOfficeId == null || "".equals(readerCurrentOfficeId)
-				|| readerCurrentOfficeId.equalsIgnoreCase("NULL") || readerCurrentOfficeId.trim().length() < 1) {
+		if (readerCurrentOfficeId == null || readerCurrentOfficeId.isEmpty()
+				|| readerCurrentOfficeId.equalsIgnoreCase("NULL") || readerCurrentOfficeId.trim().isEmpty()) {
 			statusMap.put("status", "FAILED");
 			statusMap.put("statusmsg", "ERNOF: You Cannot generate bill now. Please contact support team.");
 			return new ResponseEntity<>(statusMap, HttpStatus.OK);
@@ -121,7 +121,7 @@ public class OffLineBillprocessController {
 
 		try {
 
-			if (findBookIdByReader != null && findBookIdByReader.size() > 0
+			if (findBookIdByReader != null && !findBookIdByReader.isEmpty()
 					&& findBookIdByReader.get(0).getBookId() == null) {
 
 				URL url = null;
@@ -206,21 +206,21 @@ public class OffLineBillprocessController {
 		
 		String releaseId = apiKeyProperties.getReleaseId();
 		/* Check apiKey */		
-		if(appServiceKey == null || "".equals(appServiceKey.trim()) || appServiceKey.trim().length()<20)
+		if(appServiceKey == null || appServiceKey.trim().length() < 20)
 		{
 			statusMap.put("status", "FAILED");
 			statusMap.put("statusmsg", "Please avoid anauthorized access");
 			return new ResponseEntity<>(statusMap, HttpStatus.UNAUTHORIZED);
 		}
 	
-		if(releaseId == null || "".equals(releaseId.trim()) || releaseId.trim().length()<2)
+		if(releaseId == null || releaseId.trim().length() < 2)
 		{
 			statusMap.put("status", "FAILED");
 			statusMap.put("statusmsg", "ER05: Please avoid anauthorized access");
 			return new ResponseEntity<>(statusMap, HttpStatus.UNAUTHORIZED);
 		}
 		
-		if(appUserName == null || "".equals(appUserName.trim()) || appUserName.trim().length()<2)
+		if(appUserName == null || appUserName.trim().length() < 2)
 		{
 			statusMap.put("status", "FAILED");
 			statusMap.put("statusmsg", "ER03: Please avoid anauthorized access");
@@ -267,12 +267,12 @@ public class OffLineBillprocessController {
    	              
 	   	               while((responseData = reader.readLine()) != null) 
 	   	               { 
-	   	                   sb.append(responseData + "\n");     
+	   	                   sb.append(responseData).append("\n");
 	   	               }
 	   	               responseData = sb.toString();
 	   	               System.out.println("#### Response : "+responseData);	  
 	   	            
-	   	               if(responseData!=null && responseData.length() < 4) {
+	   	               if(responseData.length() < 4) {
 		   	            	statusMap.put("status", "FAILED");
 		   	            	statusMap.put("statusmsg", "Upload data not available for give input data.");
 		   	            	return new ResponseEntity<>(statusMap, HttpStatus.EXPECTATION_FAILED);
@@ -327,21 +327,21 @@ public class OffLineBillprocessController {
 		
 		String releaseId = apiKeyProperties.getReleaseId();
 		/* Check apiKey */	
-		if(appServiceKey == null || "".equals(appServiceKey.trim()) || appServiceKey.trim().length()<20)
+		if(appServiceKey == null || appServiceKey.trim().length() < 20)
 		{
 			statusMap.put("status", "FAILED");
 			statusMap.put("statusmsg", "Please avoid anauthorized access");
 			return new ResponseEntity<>(statusMap, HttpStatus.UNAUTHORIZED);
 		}
 	
-		if(releaseId == null || "".equals(releaseId.trim()) || releaseId.trim().length()<2)
+		if(releaseId == null || releaseId.trim().length() < 2)
 		{
 			statusMap.put("status", "FAILED");
 			statusMap.put("statusmsg", "ER05: Please avoid anauthorized access");
 			return new ResponseEntity<>(statusMap, HttpStatus.UNAUTHORIZED);
 		}
 		
-		if(appUserName == null || "".equals(appUserName.trim()) || appUserName.trim().length()<2)
+		if(appUserName == null || appUserName.trim().length() < 2)
 		{
 			statusMap.put("status", "FAILED");
 			statusMap.put("statusmsg", "ER03: Please avoid anauthorized access");
@@ -388,12 +388,12 @@ public class OffLineBillprocessController {
    	              
 	   	               while((responseData = reader.readLine()) != null) 
 	   	               { 
-	   	                   sb.append(responseData + "\n");     
+	   	                   sb.append(responseData).append("\n");
 	   	               }
 	   	               responseData = sb.toString();
 	   	               System.out.println("#### Response : "+responseData);	  
 	   	            
-	   	               if(responseData!=null && responseData.length() < 4) {
+	   	               if(responseData.length() < 4) {
 		   	            	statusMap.put("status", "FAILED");
 		   	            	statusMap.put("statusmsg", "Upload data not available for give input data.");
 		   	            	return new ResponseEntity<>(statusMap, HttpStatus.EXPECTATION_FAILED);
@@ -452,21 +452,21 @@ public class OffLineBillprocessController {
 		
 		String releaseId = apiKeyProperties.getReleaseId();
 		/* Check apiKey */		
-		if(appServiceKey == null || "".equals(appServiceKey.trim()) || appServiceKey.trim().length()<20)
+		if(appServiceKey == null || appServiceKey.trim().length() < 20)
 		{
 			statusMap.put("status", "FAILED");
 			statusMap.put("statusmsg", "Please avoid anauthorized access");
 			return new ResponseEntity<>(statusMap, HttpStatus.UNAUTHORIZED);
 		}
 	
-		if(releaseId == null || "".equals(releaseId.trim()) || releaseId.trim().length()<2)
+		if(releaseId == null || releaseId.trim().length() < 2)
 		{
 			statusMap.put("status", "FAILED");
 			statusMap.put("statusmsg", "ER05: Please avoid anauthorized access");
 			return new ResponseEntity<>(statusMap, HttpStatus.UNAUTHORIZED);
 		}
 		
-		if(appUserName == null || "".equals(appUserName.trim()) || appUserName.trim().length()<2)
+		if(appUserName == null || appUserName.trim().length() < 2)
 		{
 			statusMap.put("status", "FAILED");
 			statusMap.put("statusmsg", "ER03: Please avoid anauthorized access");
@@ -518,7 +518,7 @@ public class OffLineBillprocessController {
 	   	               responseData = sb.toString();
 	   	               System.out.println("#### Response : "+responseData);	  
 	   	            connection.disconnect();
-	   	            if(responseData!=null && responseData.length() < 4) {
+	   	            if(responseData.length() < 4) {
 	   	            	statusMap.put("status", "FAILED");
 	   	            	statusMap.put("statusmsg", "DownLoad process not completed for give data.");
 	   	            	return new ResponseEntity<>(statusMap, HttpStatus.EXPECTATION_FAILED);

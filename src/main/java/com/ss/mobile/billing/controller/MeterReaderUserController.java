@@ -129,7 +129,7 @@ public class MeterReaderUserController {
       	 if(bCryptPasswordEncoder.matches(String.valueOf(uservalue), user.getPassword()))
     	{
     		 MeterReaderUserData userDetails = new MeterReaderUserData();
-    		// userDetails.setUsername(user.getUsername());
+    		 userDetails.setUsername(user.getUsername());
     		 userDetails.setName(user.getFullname());
     	 	 userDetails.setKeyValue(apiKeyProperties.getApiKey());
     	     userDetails.setUserCode(user.getUserCode());    	     
@@ -243,9 +243,10 @@ public class MeterReaderUserController {
 				
 				meterReaderUserRepository.save(user);				
 
-				var userDetails = new MeterReaderUserData();
+                MeterReaderUserData userDetails = new MeterReaderUserData();
 				// userDetails.setUsername(user.getUsername());
 				userDetails.setName(user.getFullname());
+                userDetails.setMobileNumber(user.getMobileNumber());
 				userDetails.setKeyValue(apiKeyProperties.getApiKey());
 				userDetails.setUserCode(user.getUserCode());
 				userDetails.setRoleid("" + user.getRoleid());
@@ -262,15 +263,16 @@ public class MeterReaderUserController {
 				userDetails.setCommonMessageInBillPrint(commonMessageInBillPrint);
 				System.out.println("# NAME : " + user.getFullname());
 
-				var subDivisionOfficeTempList = subDivisionOfficeRepository.findSubdivisionsByReader(user.getUserid());
-				Map<String, String> subdivisionMap = new HashMap<String, String>();
-				List<Object> subDivisionOfficeList = new ArrayList<Object>();
-				for (SubDivisionOffice subDivisionOffice : subDivisionOfficeTempList) {
-					subdivisionMap = new HashMap<String, String>();
-					subdivisionMap.put("subdivisionId", "" + subDivisionOffice.getId());
-					subdivisionMap.put("subdivName", subDivisionOffice.getSubdivName());
-					subDivisionOfficeList.add(subdivisionMap);
-				}
+                List<SubDivisionOffice> subDivisionOfficeTempList = subDivisionOfficeRepository.findSubdivisionsByReader(user.getUserid());
+
+                List<Object> subDivisionOfficeList = new ArrayList<Object>();
+
+                subDivisionOfficeTempList.forEach(subDivisionOffice -> {
+                    Map<String, String> subdivisionMapTemp = new HashMap<>();
+                    subdivisionMapTemp.put("subdivisionId", "" + subDivisionOffice.getId());
+                    subdivisionMapTemp.put("subdivName", subDivisionOffice.getSubdivName());
+                    subDivisionOfficeList.add(subdivisionMapTemp);
+                });
 
 				var map = new HashMap<String, Object>();
 				map.put("userDetails", userDetails);

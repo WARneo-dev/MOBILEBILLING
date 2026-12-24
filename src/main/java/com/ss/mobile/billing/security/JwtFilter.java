@@ -62,6 +62,25 @@ public class JwtFilter extends OncePerRequestFilter {
 			logger.error(e);
 			setResponse(response,401,"Session Expired. You can't perform online activities now, please login again to perform online activities.");
 		}
+
+        response.setHeader("Permissions-Policy",
+                "camera=(), microphone=(), geolocation=()");
+
+        response.setHeader("Referrer-Policy",
+                "strict-origin-when-cross-origin");
+
+        response.setHeader("X-Permitted-Cross-Domain-Policies",
+                "none");
+
+        response.setHeader("Cross-Origin-Embedder-Policy",
+                "require-corp");
+
+        response.setHeader("Cross-Origin-Opener-Policy",
+                "same-origin");
+
+        response.setHeader("Cross-Origin-Resource-Policy",
+                "same-origin");
+
 		filterChain.doFilter(request, response);
 	}
 

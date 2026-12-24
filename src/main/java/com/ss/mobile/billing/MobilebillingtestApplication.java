@@ -12,6 +12,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.PropertySource;
 import org.springframework.core.env.Environment;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.client.RestTemplate;
 
 import com.fasterxml.jackson.core.JsonGenerator;
@@ -25,16 +26,12 @@ import com.fasterxml.jackson.databind.module.SimpleModule;
 import com.fasterxml.jackson.datatype.jsr310.ser.LocalDateTimeSerializer;
 
 @SpringBootApplication
-@PropertySource(value = "file:D:/Billing/secret/spring.properties")
+//@PropertySource(value = "file:D:/Billing/secret/spring.properties")
 //@PropertySource(value = "file:/opt/jboss-eap-7.2_Clustered/standalone/secret/spring.properties")
-public class MobilebillingtestApplication implements CommandLineRunner {
-
-
-    @Autowired
-    private Environment environment;
+public class MobilebillingtestApplication  {
 
 	@Bean
-	public BCryptPasswordEncoder passwordEncoder() {
+	public PasswordEncoder passwordEncoder() {
 		// This will create encrypted, secure,... password.
 		// This will internally generate a random salt so you will handle different
 		// result for each call.
@@ -48,7 +45,7 @@ public class MobilebillingtestApplication implements CommandLineRunner {
 
 	@Bean
 	public ObjectMapper objectMapper() {
-
+		
 		ObjectMapper objectMapper = new ObjectMapper();
 		objectMapper.configure(MapperFeature.ACCEPT_CASE_INSENSITIVE_PROPERTIES, true);
 		objectMapper.disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
@@ -69,15 +66,9 @@ public class MobilebillingtestApplication implements CommandLineRunner {
 		return objectMapper;
 	}
 
-	public static void main(String[] args)  {
+	public static void main(String[] args) {
 		SpringApplication.run(MobilebillingtestApplication.class, args);
+        System.setProperty("java.awt.headless", "true");
 	}
 
-    @Override
-    public void run(String... args) {
-        System.out.println("Host: " + environment.getProperty("dmsSftpHostName"));
-        System.out.println("Port: " + environment.getProperty("dmsSftpPort"));
-        System.out.println("Username: " + environment.getProperty("dmsSftpUsername"));
-        System.out.println("Password: " + environment.getProperty("dmsSftpPassword"));
-    }
 }

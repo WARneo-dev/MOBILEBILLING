@@ -574,7 +574,7 @@ public class MeterReaderSolarMeterDataController {
                     solarMeterReadingParameters.setAppReleaseId(releaseId);
                     solarMeterReadingParameters.setUserimei(userimei);
                     solarMeterReadingParameters.setVendorFlag("ABC");
-                    solarMeterReadingParameters.setReadingData(meterReadingType);
+                    solarMeterReadingParameters.setMeterReadingType(meterReadingType);
 	    	    	System.out.println("# Calling Solar Meter Details : "+solarMeterReadingParameters.toString());
 	    	    	String jsonStr="";
 	    	    	ObjectMapper Obj = new ObjectMapper();

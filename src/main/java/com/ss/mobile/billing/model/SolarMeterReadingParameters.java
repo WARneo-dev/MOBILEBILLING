@@ -27,5 +27,5 @@ public class SolarMeterReadingParameters {
     private String appReleaseId;
     private String appUserName;
     private String vendorFlag;
-    private String readingData;
+    private String meterReadingType;
 }

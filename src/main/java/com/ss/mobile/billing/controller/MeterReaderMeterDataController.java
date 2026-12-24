@@ -407,8 +407,8 @@ public class MeterReaderMeterDataController {
 	    	}
 	    	else {
 	    		
-	    		    System.out.println("Getting Meter Reader User Details By Name : User name : "+appUserName+" ::: userCode : "+meterReaderCode); 
-	    		     
+	    		    System.out.println("Getting Meter Reader User Details By Name : User name : "+appUserName+" ::: userCode : "+meterReaderCode);
+
 	    		    try{
 	    		    	 String userCode = meterReaderCode;
 	    		    	 meterReaderUserList =  meterReaderUserRepository.getDataByUsernameAndUserCode(appUserName, userCode);
@@ -420,31 +420,31 @@ public class MeterReaderMeterDataController {
 	    					statusMap.put("statusmsg", "Error While accessing User Details");
 	    					return new ResponseEntity<>(statusMap, HttpStatus.EXPECTATION_FAILED);
 	    		     }
-	    		     
+
 	    		  System.out.println("## Got Reader Details...");
 	    		     if(meterReaderUser == null ||  meterReaderUser.getActiveStatus()==null || meterReaderUser.getActiveStatus() != 1 )
 	    		    {
-	    		    	System.out.println("Inside Meter Reader NUll Condition"); 
+	    		    	System.out.println("Inside Meter Reader NUll Condition");
 		  //  	     	Map<String, String> map = getRequestHeadersInMap(request);
 	    				statusMap.put("status", "FAILED");
 	    				statusMap.put("statusmsg", "ER06: Please avoid anauthorized access");
 	    	 	    	return new ResponseEntity<>(statusMap, HttpStatus.UNAUTHORIZED);
 	    		    }
-	    		    System.out.println("## Meter Reader Details Available"); 
-	    		    
+	    		    System.out.println("## Meter Reader Details Available");
+
 	    		    readerOffices = meterReaderRouteRepository.getOfficeByUserId(meterReaderUser.getUserid(), readerCurrentOfficeId);
 	    		    for(int ofc=0; ofc<readerOffices.size(); ofc++)
 	    		    {
 	    		    	Object obj = readerOffices.get(ofc);
-	    		    	
+
 	    		    	readerOfficeIds += obj.toString();
 	    		    }
 	    		    System.out.println("# Got Reader Offices : "+readerOfficeIds);
-	    		     
+
 	    	}
 	    	 //  readerOfficeId
 	    	System.out.println("@ Account Number : "+accountNumber);
-	    
+
 	    	if((accountNumber != null && accountNumber.trim().length()>= GeneralKeys.CONSUMER_ACCOUNT_NUMBER_MIN_LENGTH && accountNumber.trim().length()<= GeneralKeys.CONSUMER_ACCOUNT_NUMBER_MAX_LENGTH)
 	    		||	(scNo != null && scNo.trim().length()== 10)
 	    		||	(mtrNo != null && mtrNo.trim().length()>= 5 && mtrNo.trim().length()<= 15)
@@ -546,7 +546,7 @@ public class MeterReaderMeterDataController {
 	    	            	   System.out.println("## Checking Meter Reader Office....");
 		    	               List<MeterReaderRouteModel> meterReaderRoute =  null;
 		    	               try{
-		    	            	   
+
 		    	            	   System.out.println("# User ID :: "+meterReaderUser.getUserid());
 		    	            	   System.out.println("# User officeId :: "+officeId+"OF");
 		    	            	   
@@ -626,7 +626,7 @@ public class MeterReaderMeterDataController {
 	    			readingData.setAppReleaseId(releaseId);
 	    			readingData.setUserimei(userimei);
 	    			readingData.setVendorFlag("ABC");
-                    readingData.setReadingData(meterReadingType);
+                    readingData.setMeterReadingType(meterReadingType);
 	    			
 	    	    	System.out.println("# Calling Meter Details : "+readingData.toString());
 	    	    	String jsonStr="";
