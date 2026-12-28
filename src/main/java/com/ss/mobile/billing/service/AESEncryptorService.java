@@ -19,6 +19,8 @@ import javax.crypto.spec.PBEKeySpec;
 import javax.crypto.spec.SecretKeySpec;
 import javax.xml.bind.DatatypeConverter;
 
+import lombok.Getter;
+import lombok.Setter;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -48,6 +50,8 @@ public class AESEncryptorService {
     
     private int keySize = 256;
 
+    @Setter
+    @Getter
     private int saltLength;
 
     private final DataType dataType = DataType.BASE64;
@@ -145,13 +149,5 @@ public class AESEncryptorService {
         random.nextBytes(randomBytes);
         return randomBytes;
     }
-
-	public int getSaltLength() {
-		return saltLength;
-	}
-
-	public void setSaltLength(int saltLength) {
-		this.saltLength = saltLength;
-	}
 
 }

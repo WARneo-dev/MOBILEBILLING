@@ -31,7 +31,7 @@ import com.fasterxml.jackson.datatype.jsr310.ser.LocalDateTimeSerializer;
 public class MobilebillingtestApplication  {
 
 	@Bean
-	public PasswordEncoder passwordEncoder() {
+	public BCryptPasswordEncoder passwordEncoder() {
 		// This will create encrypted, secure,... password.
 		// This will internally generate a random salt so you will handle different
 		// result for each call.

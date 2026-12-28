@@ -101,7 +101,9 @@ public class MobileBillingSecurityConfig  extends WebSecurityConfigurerAdapter {
 
         config.setAllowedOrigins(Arrays.asList(
                 "https://appservices.upcl.org:8443",
-                "https://mobapp.upcl.org:8443"
+                "https://mobapp.upcl.org:8443",
+                "https://mis.upcl.org:8443",
+                "http://localhost:4200"
 
         ));
 
