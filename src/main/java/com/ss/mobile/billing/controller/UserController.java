@@ -68,33 +68,27 @@ public class UserController {
              return new ResponseEntity<>(HttpStatus.OK);
          }
     	Optional<User> user = userService.findByUsername(principal.getName());
-    	System.out.println("@ User Data : "+user.get().toString());
-    	if(user.get().getPassword().equals(user.get().getPassword()))
-    	{
-    		 key = apiKeyProperties.getApiKey();
-        	
-    		// getConsumerData();
-    		 UserData userDetails = new UserData();
-    		 userDetails.setUsername(user.get().getUsername());
-    		 userDetails.setName(user.get().getFullname());
-    	 	 userDetails.setKeyValue(key);
-    	     userDetails.setUserCode(user.get().getUserCode());
-    	     try{
-    	    	 userDetails.setAccounno(user.get().getAccountNumber());
-    	     }
-    	     catch(Exception e) {
-    	    	 userDetails.setAccounno("");
-    	     }
-    	     userDetails.setRoleid(""+user.get().getRoleid());
-    	 	 System.out.println("# NAME : "+user.get().getFullname());
-    		 System.out.println("# Details : "+userDetails.toString());
-    		return new ResponseEntity<>(userDetails,HttpStatus.OK);
-    		
-    	}
-    	else {
-    		return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
-    	}
-     }
+    	System.out.println("@ User Data : "+user.get());
+        key = apiKeyProperties.getApiKey();
+
+        // getConsumerData();
+        UserData userDetails = new UserData();
+        userDetails.setUsername(user.get().getUsername());
+        userDetails.setName(user.get().getFullname());
+        userDetails.setKeyValue(key);
+        userDetails.setUserCode(user.get().getUserCode());
+        try{
+            userDetails.setAccounno(user.get().getAccountNumber());
+        }
+        catch(Exception e) {
+            userDetails.setAccounno("");
+        }
+        userDetails.setRoleid(""+user.get().getRoleid());
+        System.out.println("# NAME : "+user.get().getFullname());
+        System.out.println("# Details : "+userDetails.toString());
+        return new ResponseEntity<>(userDetails,HttpStatus.OK);
+
+    }
     
 
     @CrossOrigin(origins = "*")

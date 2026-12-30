@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.io.BufferedReader;
+import java.io.IOException;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
@@ -54,13 +55,10 @@ public class LoginCheckController {
 
         try {
             System.out.println("# Calling Login Details Service ");
-            String encodedUsername = URLEncoder.encode(appUserName, StandardCharsets.UTF_8);
-            String encodedPassword = URLEncoder.encode(appUserValue, StandardCharsets.UTF_8);
-            String encodedImei = URLEncoder.encode(userimei, StandardCharsets.UTF_8);
-            URL url = new URL(apiKeyProperties.getMeteringUrl() + "/MobApplogin.htm?username=" + encodedUsername + "&userpassword=" + encodedPassword + "&userimei=" + encodedImei);
-            HttpURLConnection connection = (HttpURLConnection)url.openConnection();
-            connection.setRequestMethod("POST");
-            connection.setDoOutput(true);
+//            String encodedUsername = URLEncoder.encode(appUserName, StandardCharsets.UTF_8);
+//            String encodedPassword = URLEncoder.encode(appUserValue, StandardCharsets.UTF_8);
+//            String encodedImei = URLEncoder.encode(userimei, StandardCharsets.UTF_8);
+            HttpURLConnection connection = getHttpURLConnection(appUserName, appUserValue, userimei);
             int responseCode = connection.getResponseCode();
             if (responseCode != 200) {
                 statusMap.put("status", "ERROR");
@@ -92,5 +90,15 @@ public class LoginCheckController {
             statusMap.put("statusmsg", "E01 : " + e.getMessage());
             return ResponseEntity.status(HttpStatus.OK).body(statusMap);
         }
+    }
+
+    private HttpURLConnection getHttpURLConnection(String appUserName, String appUserValue, String userimei) throws IOException {
+        URL url = new URL(apiKeyProperties.getMeteringUrl() + "/MobApplogin.htm?username=" + appUserName + "&userpassword=" + appUserValue + "&userimei=" + userimei);
+
+//            URL url = new URL(apiKeyProperties.getMeteringUrl() + "/MobApplogin.htm?username=" + encodedUsername + "&userpassword=" + encodedPassword + "&userimei=" + encodedImei);
+        HttpURLConnection connection = (HttpURLConnection)url.openConnection();
+        connection.setRequestMethod("POST");
+        connection.setDoOutput(true);
+        return connection;
     }
 }

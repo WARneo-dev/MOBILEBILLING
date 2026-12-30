@@ -13,6 +13,7 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.header.writers.StaticHeadersWriter;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
@@ -54,7 +55,8 @@ public class MobileBillingSecurityConfig  extends WebSecurityConfigurerAdapter {
             "/api/v1/vendor/**",
             "/api/v1/role/**",
             "/api/v1/TDSImagesToDMSServer/**",
-            "/api/v1/dms-sftp/**"
+            "/api/v1/dms-sftp/**",
+            "/api/v1/common/captcha/**",
     };
 
     public DaoAuthenticationProvider authenticationProvider() {
@@ -72,6 +74,15 @@ public class MobileBillingSecurityConfig  extends WebSecurityConfigurerAdapter {
     @Override
     protected void configure(HttpSecurity http) throws Exception {
         http
+                .headers()
+                .addHeaderWriter(new StaticHeadersWriter(
+                        "Permissions-Policy", "camera=(), microphone=(), geolocation=()",
+                        "Referrer-Policy", "strict-origin-when-cross-origin",
+                        "X-Permitted-Cross-Domain-Policies", "none",
+                        "Cross-Origin-Embedder-Policy", "require-corp",
+                        "Cross-Origin-Opener-Policy", "same-origin",
+                        "Cross-Origin-Resource-Policy", "same-origin"))
+                .and()
                 .cors()
                 .and()
                 .csrf().disable().authorizeHttpRequests()
@@ -101,7 +112,9 @@ public class MobileBillingSecurityConfig  extends WebSecurityConfigurerAdapter {
 
         config.setAllowedOrigins(Arrays.asList(
                 "https://appservices.upcl.org:8443",
-                "https://mobapp.upcl.org:8443"
+                "https://mobapp.upcl.org:8443",
+                "https://mis.upcl.org:8443",
+                "http://localhost:4200"
 
         ));
 
